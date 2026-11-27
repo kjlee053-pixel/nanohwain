@@ -259,7 +259,9 @@ html[lang="en"] .main-news__title { text-transform: capitalize; }
    Mobile (main_m)
    ========================================================= */
 @media (max-width: 768px) {
-  .main-hero { height: auto; aspect-ratio: 1 / 1; max-height: 480px; }
+  /* square on phones (360 design), capped at 480px tall on wider small screens.
+     (aspect-ratio + max-height would also cap the WIDTH, so use a plain height) */
+  .main-hero { height: min(100vw, 480px); }
   .main-hero__title { font-size: 36px; line-height: normal; letter-spacing: -1.08px; }
   .main-hero__desc { font-size: 14px; letter-spacing: -0.42px; }
   html[lang="en"] .main-hero__desc { font-size: 14px; }
