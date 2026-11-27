@@ -126,6 +126,12 @@
   }
 
   /* ---------- footer ---------- */
+  /* Korean pages use the domestic format, English pages the international one
+     (drop the leading 0 of the area code, add +82). */
+  var PHONE = LANG === 'ko'
+    ? { tel: '063-543-5190', fax: '063-543-5191' }
+    : { tel: '+82-63-543-5190', fax: '+82-63-543-5191' };
+
   function renderFooter(el) {
     var text = LANG === 'ko'
       ? '<img class="footer__logo-text-ko" src="' + IMG + 'logo-text-ko-footer.svg" alt="(주)나노화인">'
@@ -139,8 +145,8 @@
       '<span class="footer__divider" aria-hidden="true"></span>' +
       '<div class="footer__info">' +
         '<ul class="footer__cont">' +
-          '<li><b>Tel.</b><a href="tel:063-543-5190">063-543-5190</a></li>' +
-          '<li><b>Fax.</b><span>063-543-5191</span></li>' +
+          '<li><b>Tel.</b><a href="tel:' + PHONE.tel + '">' + PHONE.tel + '</a></li>' +
+          '<li><b>Fax.</b><span>' + PHONE.fax + '</span></li>' +
           '<li><b>E-mail.</b><a href="mailto:knolee@naver.com">knolee@naver.com</a></li>' +
         '</ul>' +
         '<p class="footer__copy">Copyright © 2023 NANOHWAIN All Rights Reserved.</p>' +
