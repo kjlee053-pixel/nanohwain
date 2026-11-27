@@ -1,0 +1,122 @@
+/* =========================================================
+   회사소개 / Company (ko|en/company.html)
+   Figma: 33:489 KO, 283:1501 EN, 2803:2737 mobile
+   ========================================================= */
+.company-cont { display: flex; flex-direction: column; gap: 80px; width: 100%; }
+
+/* row 1: photo + info table */
+.company-row1 { display: flex; gap: 120px; align-items: stretch; }
+.company-photo {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0 37px;
+}
+.company-photo::before {           /* navy block behind the photo */
+  content: '';
+  position: absolute;
+  left: 35px; top: 37px;
+  width: calc(100% + 14px);
+  height: calc(100% - 37px);
+  background: var(--point-1);
+}
+.company-photo__img {
+  position: relative;
+  width: calc(100% + 11px);
+  aspect-ratio: 449 / 311;
+}
+.company-photo__img img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.company-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.company-table { display: flex; flex-direction: column; gap: 24px; font-size: 20px; color: #000; }
+.company-table div { display: flex; gap: 24px; align-items: flex-start; }
+.company-table dt { width: 145.75px; flex-shrink: 0; font-weight: 700; }
+.company-table dd { flex: 1 1 0; min-width: 0; font-weight: 400; }
+html[lang="ko"] .company-table { letter-spacing: -0.6px; }
+html[lang="en"] .company-table { letter-spacing: normal; }
+html[lang="en"] .company-table dd { letter-spacing: -0.34px; text-transform: capitalize; }
+
+/* row 2: investment / award cards */
+.company-cards { display: flex; gap: 24px; }
+.company-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 192px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  background: var(--card-bg);
+  text-align: center;
+}
+.company-card__label { font-weight: 700; color: #000; }
+html[lang="ko"] .company-card__label { font-size: 20px; letter-spacing: -0.6px; }
+html[lang="en"] .company-card__label { font-family: 'Poppins', sans-serif; font-size: 16px; letter-spacing: -0.48px; }
+.company-card__body { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+html[lang="en"] .company-card__body { gap: 12px; }
+.company-card__num {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: -0.6px;
+  color: var(--point-2);
+}
+.company-card__num small { font-size: 18px; }
+.company-card__award {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.78px;
+  color: var(--point-2);
+}
+html[lang="en"] .company-card__award--sm { font-size: 22px; letter-spacing: -0.66px; }
+.company-card__desc { font-size: 16px; letter-spacing: -0.48px; color: var(--gray-1); }
+.company-card--top { justify-content: flex-start; }
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 1024px) {
+  .company-row1 { gap: 64px; }
+  .company-table { font-size: 18px; }
+  .company-table dt { width: 120px; }
+  .company-cards { flex-wrap: wrap; }
+  .company-card { flex: 1 1 calc(50% - 12px); }
+}
+
+/* =========================================================
+   Mobile (Sub_회사소개_기업소개_m)
+   ========================================================= */
+@media (max-width: 768px) {
+  .company-cont { gap: 0; }
+  .company-row1 { flex-direction: column; gap: 0; }
+  .company-photo { padding: 0 0 27px; }
+  .company-photo::before { left: 28px; top: 27px; width: calc(100% - 28px); height: calc(100% - 27px); }
+  .company-photo__img { width: calc(100% - 28px); aspect-ratio: 300 / 208; }
+  .company-info { padding: 60px 0; }
+  .company-table { font-size: 16px; }
+  html[lang="ko"] .company-table, html[lang="en"] .company-table { letter-spacing: -0.48px; }
+  .company-table dt { width: 80px; }
+  html[lang="en"] .company-table dt { width: 110px; }
+
+  .company-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .company-card { min-height: 0; padding: 20px; justify-content: flex-start; }
+  html[lang="ko"] .company-card__label, html[lang="en"] .company-card__label { font-size: 16px; letter-spacing: -0.48px; }
+  .company-card__body { gap: 12px; }
+  .company-card__num { font-size: 20px; }
+  .company-card__num small { font-size: 14px; }
+  .company-card__award, html[lang="en"] .company-card__award--sm { font-size: 20px; letter-spacing: -0.6px; }
+  .company-card__desc { font-size: 14px; letter-spacing: -0.42px; }
+  .company-card__desc .sm { font-size: 12px; letter-spacing: -0.36px; }
+}

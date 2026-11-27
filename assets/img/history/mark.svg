@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="91" height="21" viewBox="0 0 91 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="mark">
+<line id="Line 1" x1="11" y1="10.5" x2="91" y2="10.5" stroke="#828282"/>
+<path id="Ellipse" d="M21 10.5C21 16.299 16.299 21 10.5 21C4.70101 21 0 16.299 0 10.5C0 4.70101 4.70101 0 10.5 0C16.299 0 21 4.70101 21 10.5Z" fill="#486694" fill-opacity="0.3"/>
+<circle id="Ellipse_2" cx="10.5" cy="10.5" r="2.5" fill="#486694"/>
+</g>
+</svg>

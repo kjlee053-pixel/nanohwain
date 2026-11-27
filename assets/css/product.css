@@ -1,0 +1,491 @@
+/* =========================================================
+   제품 / Products
+   - 세라믹 멤브레인 모듈 (product-membrane.html)
+     Figma: 121:348 KO, 283:1567 EN, 2803:3055 mobile
+   - 정수기용 세라믹 필터 (product-filter.html)
+     Figma: 141:782 KO, 283:1710 EN, 2803:3250 mobile
+   ========================================================= */
+
+/* ---------- hero (banner crop + 40% overlay on PC) ---------- */
+.prod-hero .sub-hero__bg { background-position: 50% 68%; }
+.prod-hero::after { background: rgba(0, 0, 0, 0.4); }
+
+/* ---------- page wrapper ---------- */
+.prod { gap: 100px; width: 100%; }
+html[lang="ko"] .prod { line-height: 1.448; }   /* Figma 'normal' for Noto Sans KR */
+.prod > .inner { display: flex; flex-direction: column; align-items: center; gap: 100px; }
+
+/* 34px section title + square dot */
+.prod-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 34px;
+  color: #000;
+  text-align: center;
+}
+html[lang="ko"] .prod-title { letter-spacing: -1.02px; }
+html[lang="en"] .prod-title { letter-spacing: -0.578px; text-transform: capitalize; }
+.prod-title::after {
+  content: '';
+  width: 8px; height: 8px;
+  flex-shrink: 0;
+  background: var(--point-dot);
+}
+
+/* image / diagram caption (20px) */
+.prod-caption {
+  font-weight: 500;
+  font-size: 20px;
+  color: #000;
+  text-align: center;
+  text-transform: capitalize;
+}
+html[lang="ko"] .prod-caption { letter-spacing: -0.6px; }
+html[lang="en"] .prod-caption { letter-spacing: -0.34px; }
+html[lang="en"] .prod-caption--process { font-weight: 400; line-height: 26px; }
+
+/* =========================================================
+   1. Intro — characteristic cards
+   ========================================================= */
+.prod-intro__body { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.prod-chars { display: flex; width: 100%; }
+.prod-char {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 20px;
+  background: rgba(67, 127, 170, 0.9);
+  color: #fff;
+  text-align: center;
+}
+.prod-char--dark { background: #426295; }
+.prod-char__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  min-height: 135px;
+}
+.prod-char__icon { width: 80px; height: 80px; flex-shrink: 0; }
+.prod-char__icon--honeycomb { height: 80.302px; }
+.prod-char__title { font-family: var(--font-title); font-weight: 700; font-size: 24px; color: #fff; }
+html[lang="ko"] .prod-char__title { letter-spacing: -0.72px; }
+html[lang="en"] .prod-char__title { letter-spacing: -0.408px; text-transform: capitalize; }
+.prod-char__desc { font-weight: 400; font-size: 18px; color: #fff; }
+html[lang="ko"] .prod-char__desc { letter-spacing: -0.54px; }
+html[lang="en"] .prod-char__desc { letter-spacing: -0.306px; }
+.prod-char__desc b { font-weight: 700; }
+/* EN: fixed 360px row, content centred vertically */
+html[lang="en"] .prod-chars { min-height: 360px; }
+html[lang="en"] .prod-char { justify-content: center; }
+
+.prod-note { font-weight: 500; font-size: 16px; letter-spacing: -0.48px; color: var(--gray-3); }
+
+/* =========================================================
+   2. Strength (특장점 / Features)
+   ========================================================= */
+.prod-strength { width: 100%; padding: 100px 0; background: var(--gray-6); }
+.prod-strength > .inner { display: flex; flex-direction: column; align-items: center; gap: 100px; }
+.prod-features { display: flex; gap: 24px; width: 100%; }
+.prod-feature {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 40px;
+  background: #fff;
+  transition: box-shadow .2s, transform .2s;
+}
+.prod-feature:hover { box-shadow: 0 10px 24px rgba(16, 65, 139, 0.08); transform: translateY(-2px); }
+.prod-feature__en {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 32px;
+  letter-spacing: -0.45px;
+  color: var(--gray-4);
+}
+.prod-feature__title { font-family: var(--font-title); font-weight: 700; font-size: 24px; color: var(--point-1); }
+html[lang="ko"] .prod-feature__title { line-height: 32px; letter-spacing: -0.72px; }
+html[lang="en"] .prod-feature__title { letter-spacing: -0.408px; text-transform: capitalize; }
+.prod-feature__desc { font-weight: 400; color: #000; white-space: nowrap; }   /* Figma: hug width, explicit breaks */
+html[lang="ko"] .prod-feature__desc { font-size: 20px; letter-spacing: -0.6px; }
+html[lang="en"] .prod-feature__desc { font-size: 18px; line-height: 25px; letter-spacing: -0.306px; }   /* lh normal + 4px paragraph spacing */
+.prod-tags { display: flex; flex-wrap: nowrap; gap: 8px; }   /* Figma: one row */
+.prod-tags li {
+  padding: 0 12px;
+  background: var(--point-1);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: -0.42px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   3. Process box (shared)
+   ========================================================= */
+.prod-process__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  padding: 40px;
+  border: 1px solid var(--gray-3);
+}
+
+/* ---------- 3a. membrane diagram: 정수 / 역세척 ----------
+   Fixed-size illustration; children use Figma coordinates
+   relative to the inlet pipe's top-left corner. */
+.proc-steps { display: flex; flex-direction: column; gap: 24px; width: 490px; background: #fff; }
+.proc-step { position: relative; width: 100%; }
+.proc-step--purify   { height: 278px; }
+.proc-step--backwash { height: 142px; }
+.proc-step__label {
+  position: absolute;
+  left: 0;
+  padding: 4px 30px;
+  background: var(--gray-1);
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+html[lang="ko"] .proc-step__label { letter-spacing: -0.54px; }
+.proc-step--purify .proc-step__label   { top: 136px; }
+.proc-step--backwash .proc-step__label { top: 54px; }
+
+.proc-fig { position: absolute; top: 0; width: 307px; height: 100%; }
+.proc-step--purify .proc-fig   { left: 176px; }
+.proc-step--backwash .proc-fig { left: 186px; }
+.proc-fig > * { position: absolute; }
+.proc-fig img { max-width: none; }
+
+/* membrane housing */
+.proc-fig__body { left: 52px; top: 82px; width: 203px; height: 142px; background: #d5d8df; border: 1px solid var(--gray-1); }
+.proc-fig__pipe { top: 124px; width: 53px; height: 57px; background: #d5d8df; border-top: 1px solid var(--gray-1); border-bottom: 1px solid var(--gray-1); }
+.proc-fig__pipe--in  { left: 0; }
+.proc-fig__pipe--out { left: 254px; }
+.proc-fig__ceramic { left: 140px; top: 82px; width: 47px; height: 142px; object-fit: cover; mix-blend-mode: multiply; }
+.proc-fig__nano    { left: 126px; top: 82px; width: 14px; height: 142px; object-fit: cover; mix-blend-mode: multiply; }
+.proc-step--backwash .proc-fig__body,
+.proc-step--backwash .proc-fig__ceramic,
+.proc-step--backwash .proc-fig__nano { top: 0; }
+.proc-step--backwash .proc-fig__pipe { top: 42px; }
+
+/* labels + pointer arrows (SVG is horizontal; rotated around its centre) */
+.proc-fig__txt {
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.42px;
+  color: #000;
+  white-space: nowrap;
+}
+.proc-fig__txt--ceramic { left: 164px;   top: 0; }
+.proc-fig__txt--nano    { left: 125.5px; top: 23px; }
+.proc-fig__txt--dirt    { left: 124.5px; top: 258px; }
+.proc-pointer { height: 5.7735px; transform: rotate(90deg); }
+.proc-pointer--1 { width: 55px; left: 136.5px; top: 47.613px; }
+.proc-pointer--2 { width: 32px; left: 117px;   top: 59.113px; }
+.proc-pointer--3 { width: 32px; left: 106px;   top: 240.113px; transform: rotate(-90deg); }
+
+/* contaminant particles (SVG boxes include the 1px stroke, so they sit ~0.5px up/left) */
+.proc-dirt--1 { left: 112px;     top: 86px;      width: 14.1518px; height: 15.1886px; }
+.proc-dirt--2 { left: 110.53px;  top: 182.12px;  width: 18.48px;   height: 18.071px; display: flex; align-items: center; justify-content: center; }
+.proc-dirt--2 img { width: 14.1518px; height: 15.1886px; flex-shrink: 0; transform: rotate(-118.19deg); }
+.proc-dirt--3 { left: 112.7px;   top: 101.23px;  width: 12.622px;  height: 12.5116px; }
+.proc-dirt--4 { left: 113.5px;   top: 113.5px;   width: 12.0879px; height: 10.1114px; }
+.proc-dirt--5 { left: 107.46px;  top: 127.5px;   width: 20.4167px; height: 94px; }
+.proc-dirt--6 { left: 59.77px;   top: 46.5px;    width: 38.5836px; height: 70px; }
+.proc-step--backwash .proc-dirt--1 { left: 37.5px;  top: 62.5px; }
+.proc-step--backwash .proc-dirt--2 { left: 46.53px; top: 74.12px; }
+.proc-step--backwash .proc-dirt--3 { left: 75.2px;  top: 26.23px; }
+.proc-step--backwash .proc-dirt--4 { left: 59.5px;  top: 39.5px; }
+
+/* flow arrows (82 x 41): bar + triangle + text */
+.proc-arrow { width: 82px; height: 41px; }
+.proc-arrow__bar { position: absolute; left: 0; top: 10px; width: 52px; height: 21px; }
+.proc-arrow__tri {
+  position: absolute;
+  left: 43.2465px;            /* triangle centre x = 61 */
+  top: 8.5px;
+  width: 35.507px;
+  height: 24px;
+  transform: rotate(90deg);   /* points right */
+}
+.proc-arrow__txt {
+  position: absolute;
+  left: 28.5px;
+  top: 6px;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+}
+.proc-arrow--dark .proc-arrow__bar  { background: #000; }
+.proc-arrow--dark .proc-arrow__txt  { color: #fff; }
+.proc-arrow--light .proc-arrow__bar { background: #fff; }
+.proc-arrow--light .proc-arrow__txt { color: #000; }
+.proc-arrow--raw   { left: 0;     top: 132px; }
+.proc-arrow--clean { left: 232px; top: 132px; }
+/* reversed (points left) */
+.proc-arrow--rev .proc-arrow__tri { transform: rotate(-90deg); }
+.proc-arrow--wash  { left: 232px; top: 50px; }
+.proc-arrow--wash .proc-arrow__bar  { left: 16px; }
+.proc-arrow--wash .proc-arrow__tri  { left: -10.7535px; }   /* apex x = -5 */
+.proc-arrow--wash .proc-arrow__txt  { left: 41.5px; }
+.proc-arrow--drain { left: -40px; top: 50px; }
+.proc-arrow--drain .proc-arrow__bar { left: 21px; }
+.proc-arrow--drain .proc-arrow__tri { left: -5.7535px; }    /* apex x = 0 */
+.proc-arrow--drain .proc-arrow__txt { left: 47.5px; }
+
+/* EN diagram (283:1567): wider 530 box, longer labels */
+html[lang="en"] .proc-steps { width: 530px; }
+html[lang="en"] .proc-step--purify { height: 285px; }
+html[lang="en"] .proc-step__label { width: 132px; padding: 4px 12px; letter-spacing: -0.306px; }
+html[lang="en"] .proc-step--purify .proc-step__label { top: 146px; }
+html[lang="en"] .proc-step--purify .proc-fig   { left: 223px; }
+html[lang="en"] .proc-step--backwash .proc-fig { left: 216px; }
+html[lang="en"] .proc-step--purify .proc-fig__body,
+html[lang="en"] .proc-step--purify .proc-fig__ceramic,
+html[lang="en"] .proc-step--purify .proc-fig__nano { top: 92px; }
+html[lang="en"] .proc-step--purify .proc-fig__pipe { top: 134px; }
+html[lang="en"] .proc-fig__txt--ceramic { left: 163px;  top: 0; }
+html[lang="en"] .proc-fig__txt--nano    { left: 95.5px; top: 30px; }
+html[lang="en"] .proc-fig__txt--dirt    { left: 124px;  top: 268px; }
+html[lang="en"] .proc-pointer--1 { top: 57.613px; }
+html[lang="en"] .proc-pointer--2 { top: 69.113px; }
+html[lang="en"] .proc-pointer--3 { top: 250.113px; }
+html[lang="en"] .proc-step--purify .proc-dirt--1 { top: 96px; }
+html[lang="en"] .proc-step--purify .proc-dirt--2 { top: 192.12px; }
+html[lang="en"] .proc-step--purify .proc-dirt--3 { top: 111.23px; }
+html[lang="en"] .proc-step--purify .proc-dirt--4 { top: 123.5px; }
+html[lang="en"] .proc-step--purify .proc-dirt--5 { top: 137.5px; }
+html[lang="en"] .proc-arrow__txt { top: 11px; font-size: 14px; letter-spacing: -0.42px; }
+html[lang="en"] .proc-arrow--raw   { left: -17px; top: 142px; }
+html[lang="en"] .proc-arrow--clean { left: 215px; top: 142px; }
+html[lang="en"] .proc-arrow--wash .proc-arrow__bar  { left: -4px; width: 79px; }
+html[lang="en"] .proc-arrow--wash .proc-arrow__tri  { left: -27.7535px; }
+html[lang="en"] .proc-arrow--wash .proc-arrow__txt  { left: 35px; }
+html[lang="en"] .proc-arrow--drain { left: -21px; }
+html[lang="en"] .proc-arrow--drain .proc-arrow__bar { left: 5px; width: 68px; }
+html[lang="en"] .proc-arrow--drain .proc-arrow__tri { left: -22.7535px; }
+html[lang="en"] .proc-arrow--drain .proc-arrow__txt { left: 37px; }
+
+/* ---------- 3b. filter diagram: PM/MO-Fe2O3 nano layer ---------- */
+.prod-process__box--filter { gap: 24px; }
+.fproc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 436px;
+  height: 312px;
+  background: #fff;
+}
+.fproc__label {
+  padding: 4px 30px;
+  background: var(--gray-1);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.54px;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+.fproc sub, .fproc-legend sub { font-size: 12px; vertical-align: baseline; line-height: 0; }
+.fproc__fig { position: relative; flex-shrink: 0; width: 339px; height: 125px; overflow: hidden; }
+.fproc__fig > * { position: absolute; max-width: none; }
+.fproc__pm     { left: 33px; top: 17px; width: 274px; height: 60px; }
+.fproc__carbon { left: 6px;  top: 40px; width: 327px; height: 189px; }
+.fproc__fe     { left: 1px;  top: 2px; }
+.fproc__fe img { display: block; width: 337px; height: 108px; max-width: none; }
+.fproc__name {
+  left: 169.5px;
+  top: 74px;
+  transform: translateX(-50%);
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.72px;
+  color: #000;
+  white-space: nowrap;
+}
+.fproc-legend { display: flex; align-items: center; justify-content: center; gap: 40px; }
+.fproc-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  color: #000;
+}
+.fproc-legend li + li { gap: 12px; }
+.fproc-legend img { flex-shrink: 0; }
+.fproc-legend .icon-fe   { width: 18px; height: 18px; }
+.fproc-legend .icon-pmmo { width: 34px; height: 34px; }
+
+/* =========================================================
+   4. Product photos
+   ========================================================= */
+.prod-photos__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 100px 24px; width: 100%; }
+.prod-photo { flex: 1 1 calc(50% - 12px); min-width: 0; }
+.prod-photo--wide { flex-basis: 100%; }
+.prod-photo figure { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.prod-photo__img { display: block; width: 100%; aspect-ratio: 486 / 420; overflow: hidden; }
+.prod-photo--wide .prod-photo__img { width: 630px; max-width: 100%; aspect-ratio: 630 / 420; }
+.prod-photo__img img {
+  width: 100%; height: 100%;
+  object-fit: fill;           /* images are pre-cropped to the Figma crop */
+  transition: transform .4s;
+}
+.prod-photo--wide .prod-photo__img img { object-fit: cover; }
+.prod-photo:hover .prod-photo__img img { transform: scale(1.03); }
+
+/* filter: two narrow product shots */
+.prod-photos__list--filter { flex-wrap: nowrap; }
+.prod-photos__list--filter .prod-photo { flex: 0 1 274px; }
+.prod-photos__list--filter .prod-photo__img { aspect-ratio: 274 / 408.49; }
+html[lang="en"] .prod-photos__list--filter .prod-photo { flex-basis: 273px; }
+html[lang="en"] .prod-photos__list--filter .prod-photo__img { aspect-ratio: 273 / 407; }
+.prod-photos__list--filter .prod-photo:first-child .prod-photo__img img { object-fit: cover; }
+.prod-photos__list--filter .prod-caption { color: var(--gray-1); }
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 1024px) {
+  .prod-char { padding-left: 16px; padding-right: 16px; }
+  .prod-char__desc br { display: none; }
+  .prod-features { flex-wrap: wrap; gap: 16px; }
+  .prod-feature { flex: 1 1 260px; padding: 32px 24px; }
+  .prod-tags { flex-wrap: wrap; }
+  .prod-feature__desc { white-space: normal; }
+}
+
+/* =========================================================
+   Mobile (Sub_제품_..._m, 360)
+   ========================================================= */
+@media (max-width: 768px) {
+  .prod-hero .sub-hero__bg { background-position: 50% 91%; }
+  .prod-hero::after { background: rgba(0, 0, 0, 0.3); }
+
+  .prod { gap: 60px; }
+  .prod > .inner { gap: 40px; }
+  .prod-photos.inner,
+  body[data-page="filter"] .prod-intro.inner,
+  body[data-page="filter"] .prod-process.inner { gap: 60px; }
+  .prod-title { font-size: 20px; }
+  html[lang="ko"] .prod-title, html[lang="en"] .prod-title { letter-spacing: -0.6px; }
+  .prod-title::after { width: 4px; height: 4px; }
+  .prod-caption, html[lang="en"] .prod-caption--process { font-weight: 400; font-size: 16px; line-height: inherit; }
+  html[lang="ko"] .prod-caption, html[lang="en"] .prod-caption { letter-spacing: -0.48px; }
+
+  /* intro (char_m) */
+  .prod-intro__body { gap: 12px; }
+  .prod-chars { flex-direction: column; gap: 8px; }
+  html[lang="en"] .prod-chars { min-height: 0; }
+  .prod-char { gap: 20px; padding: 32px 40px; }
+  .prod-char__head { min-height: 0; gap: 20px; }
+  .prod-char__icon { width: 36px; height: 36px; }
+  .prod-char__icon--honeycomb { width: 35.86px; height: 36px; }
+  .prod-char__title { font-size: 18px; }
+  html[lang="ko"] .prod-char__title, html[lang="en"] .prod-char__title { letter-spacing: -0.54px; }
+  .prod-char__desc { font-size: 16px; }
+  html[lang="ko"] .prod-char__desc, html[lang="en"] .prod-char__desc { letter-spacing: -0.48px; }
+  .prod-char__desc b { font-weight: inherit; }
+  .prod-char__desc br { display: none; }
+  .prod-note { align-self: center; font-weight: 400; font-size: 14px; letter-spacing: -0.42px; text-align: center; }
+  html[lang="ko"] .prod-note { white-space: nowrap; }   /* one line in the 360 design */
+
+  /* strength (box_m) */
+  .prod-strength { padding: 60px 0; }
+  .prod-strength > .inner { gap: 60px; }
+  .prod-features { flex-direction: column; flex-wrap: nowrap; gap: 24px; }
+  .prod-feature { flex: none; padding: 40px; gap: 20px; }
+  .prod-feature__en { font-weight: 400; font-size: 14px; line-height: inherit; letter-spacing: -0.42px; }
+  .prod-feature__title { font-size: 18px; }
+  html[lang="ko"] .prod-feature__title, html[lang="en"] .prod-feature__title { line-height: inherit; letter-spacing: -0.54px; }
+  html[lang="ko"] .prod-feature__desc, html[lang="en"] .prod-feature__desc { font-size: 16px; line-height: inherit; letter-spacing: -0.48px; }
+  .prod-tags li { padding: 4px 12px; line-height: inherit; }
+
+  /* membrane process: label on top, figure below */
+  .prod-process__box { padding: 40px 10px; overflow: hidden; }
+  .proc-steps { width: auto; gap: 60px; }
+  html[lang="en"] .proc-steps { width: auto; }
+  .proc-step { width: auto; height: auto !important; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .proc-step__label { position: static; font-weight: 500; font-size: 16px; }
+  html[lang="ko"] .proc-step__label, html[lang="en"] .proc-step__label { letter-spacing: -0.48px; }
+  html[lang="en"] .proc-step__label { width: auto; padding: 4px 30px; }
+  .proc-fig { position: relative; left: auto !important; }
+  .proc-step--purify .proc-fig   { height: 278px; }
+  .proc-step--backwash .proc-fig { height: 142px; }
+  html[lang="en"] .proc-step--purify .proc-fig { height: 285px; }
+  .proc-fig__txt { font-weight: 500; }
+  .proc-arrow__txt { top: 8px; font-size: 16px; letter-spacing: -0.48px; }
+  .proc-arrow--clean .proc-arrow__txt { top: 9px; }
+  .proc-arrow--wash  { left: 234px; }
+  .proc-arrow--wash .proc-arrow__bar { left: 21px; }
+  .proc-arrow--wash .proc-arrow__tri { left: -5.7535px; }
+  .proc-arrow--wash .proc-arrow__txt { left: 46px; top: 9px; }
+  .proc-arrow--drain { left: 0; }
+  .proc-arrow--drain .proc-arrow__bar { box-shadow: 0 0 0 1px #d5d8df; }
+  /* EN mobile (no EN mobile frame): keep EN PC geometry, scaled to fit */
+  html[lang="en"] .prod-process__box { padding: 40px 0; }
+  html[lang="en"] .proc-steps { zoom: .9; }
+  html[lang="en"] .proc-arrow__txt { top: 11px; font-size: 14px; letter-spacing: -0.42px; }
+  html[lang="en"] .proc-arrow--wash { left: 232px; }
+  html[lang="en"] .proc-arrow--wash .proc-arrow__bar  { left: -4px; }
+  html[lang="en"] .proc-arrow--wash .proc-arrow__tri  { left: -27.7535px; }
+  html[lang="en"] .proc-arrow--wash .proc-arrow__txt  { left: 35px; top: 11px; }
+  html[lang="en"] .proc-arrow--drain { left: -21px; }
+  html[lang="en"] .proc-step--purify .proc-fig   { margin-left: 17px; }
+  html[lang="en"] .proc-step--backwash .proc-fig { margin-left: 38px; }
+
+  /* filter process */
+  .prod-process__box--filter { padding: 20px 0; gap: 24px; }
+  .fproc { width: 100%; height: auto; }
+  .fproc__label { max-width: calc(100% - 20px); font-size: 16px; letter-spacing: -0.48px; white-space: normal; }
+  .fproc sub, .fproc-legend sub { font-size: 10px; }
+  .fproc__name { left: 169px; font-family: 'Noto Sans KR', sans-serif; font-size: 16px; letter-spacing: -0.48px; }
+  .fproc__fe img { width: 327px; height: 107px; }
+  .fproc-legend li { font-size: 16px; letter-spacing: -0.48px; }
+
+  /* photos */
+  .prod-photos__list { flex-direction: column; flex-wrap: nowrap; gap: 40px; }
+  .prod-photo { flex: none; width: 100%; }
+  .prod-photo figure { gap: 12px; }
+  .prod-photo__img { aspect-ratio: 328 / 300; }
+  .prod-photo--wide .prod-photo__img { width: 100%; aspect-ratio: 328 / 230.81; background: var(--gray-4); }
+  .prod-photo--wide .prod-photo__img img { object-fit: contain; }
+  .prod-photos__list--filter { align-items: center; }
+  .prod-photos__list--filter .prod-photo,
+  html[lang="en"] .prod-photos__list--filter .prod-photo { width: 273px; max-width: 100%; }
+  .prod-photos__list--filter .prod-photo__img,
+  html[lang="en"] .prod-photos__list--filter .prod-photo__img { aspect-ratio: 273 / 425; }
+}
+@media (max-width: 359px) {
+  html[lang="ko"] .prod-note { white-space: normal; }
+  .proc-steps, .fproc__fig { zoom: .85; }
+  html[lang="en"] .proc-steps { zoom: .78; }
+}

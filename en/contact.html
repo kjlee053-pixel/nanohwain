@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | NANOHWAIN</title>
+  <meta name="description" content="Directions and contact form for NANOHWAIN. 715, Cheonggong-ro, Gongdeok-myeon, Gimje-si, Jeollabuk-do, Republic of Korea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/contact.css">
+</head>
+<body data-page="contact">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="sub-hero contact-hero">
+      <div class="sub-hero__bg" style="background-image:url('../assets/img/contact/banner.jpg')"></div>
+      <h1 class="sub-hero__title">Contact</h1>
+    </section>
+
+    <div class="contact-content inner">
+      <!-- Directions -->
+      <section class="contact-sec contact-map" aria-labelledby="contact-map-title">
+        <h2 class="sec-title__h contact-heading" id="contact-map-title">directions</h2>
+
+        <div class="contact-map__body">
+          <a class="contact-map__img" href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EA%B9%80%EC%A0%9C%EC%8B%9C%20%EA%B3%B5%EB%8D%95%EB%A9%B4%20%EC%B2%AD%EA%B3%B5%EB%A1%9C%20715" target="_blank" rel="noopener">
+            <img src="../assets/img/contact/map.jpg" alt="Map showing the NANOHWAIN location - open in Naver Map (new tab)" width="1390" height="908">
+          </a>
+
+          <div class="contact-info">
+            <p class="contact-info__logo">
+              <img class="contact-info__mark" src="../assets/img/contact/logo.svg" alt="">
+              <span class="contact-info__name-en">NANOHWAIN</span>
+            </p>
+            <dl class="contact-info__list">
+              <div>
+                <dt><img src="../assets/img/contact/icon-pin.svg" alt="">ADDRESS</dt>
+                <dd>715, Cheonggong-ro, Gongdeok-myeon, Gimje-si, Jeollabuk-do, Republic of Korea</dd>
+              </div>
+              <div>
+                <dt><img src="../assets/img/contact/icon-call.svg" alt="">PHONE</dt>
+                <dd><a href="tel:+82-63-543-5190">82-63-543-5190</a></dd>
+              </div>
+              <div>
+                <dt><img src="../assets/img/contact/icon-fax.svg" alt="">FAX</dt>
+                <dd>82-63-543-5191</dd>
+              </div>
+              <div>
+                <dt><img src="../assets/img/contact/icon-mail.svg" alt="">E-MAIL</dt>
+                <dd><a href="mailto:knolee@naver.com">knolee@naver.com</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact form -->
+      <section class="contact-sec" aria-labelledby="contact-form-title">
+        <h2 class="sec-title__h contact-heading" id="contact-form-title">CONTACT</h2>
+
+        <form class="cf" id="contact-form" action="https://formsubmit.co/knolee@naver.com" method="POST">
+          <input class="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-table">
+            <div class="cf-row">
+              <label class="cf-label" for="cf-name">NAME<span class="cf-req" aria-hidden="true">*</span></label>
+              <div class="cf-field">
+                <input class="cf-input" type="text" id="cf-name" name="name" autocomplete="name" required>
+              </div>
+            </div>
+
+            <div class="cf-row" role="group" aria-labelledby="cf-email-label">
+              <span class="cf-label" id="cf-email-label">E-MAIL<span class="cf-req" aria-hidden="true">*</span></span>
+              <div class="cf-field cf-field--email">
+                <div class="cf-email">
+                  <input class="cf-input" type="text" id="cf-email-id" name="email_id" pattern="[A-Za-z0-9._%+\-]+" title="Use letters, numbers and . _ % + - only" aria-label="E-mail user name" autocomplete="off" required>
+                  <span class="cf-sep cf-sep--at" aria-hidden="true">@</span>
+                  <input class="cf-input" type="text" id="cf-email-domain" name="email_domain" pattern="[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" title="e.g. gmail.com" aria-label="E-mail domain" autocomplete="off" required>
+                </div>
+                <div class="cf-select">
+                  <select id="cf-email-select" aria-label="Choose e-mail domain">
+                    <option value="">Direct input</option>
+                    <option value="gmail.com">gmail.com</option>
+                    <option value="outlook.com">outlook.com</option>
+                    <option value="hotmail.com">hotmail.com</option>
+                    <option value="yahoo.com">yahoo.com</option>
+                    <option value="icloud.com">icloud.com</option>
+                    <option value="naver.com">naver.com</option>
+                    <option value="daum.net">daum.net</option>
+                  </select>
+                  <img src="../assets/img/contact/arrow-down.svg" alt="">
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-row cf-row--phone" role="group" aria-labelledby="cf-phone-label">
+              <span class="cf-label" id="cf-phone-label">PHONE</span>
+              <div class="cf-field cf-field--phone">
+                <div class="cf-select cf-select--code">
+                  <select id="cf-phone-code" name="phone_code" aria-label="Country code">
+                    <option value="">Country Code</option>
+                    <option value="+82" title="Korea">+82 KR</option>
+                    <option value="+1" title="USA/Canada">+1 US</option>
+                    <option value="+81" title="Japan">+81 JP</option>
+                    <option value="+86" title="China">+86 CN</option>
+                    <option value="+84" title="Vietnam">+84 VN</option>
+                    <option value="+62" title="Indonesia">+62 ID</option>
+                    <option value="+44" title="United Kingdom">+44 UK</option>
+                    <option value="+49" title="Germany">+49 DE</option>
+                  </select>
+                  <img class="pc-only" src="../assets/img/contact/arrow-down.svg" alt="">
+                  <img class="m-only" src="../assets/img/contact/arrow-down-sm.svg" alt="">
+                </div>
+                <div class="cf-phone">
+                  <input class="cf-input" type="tel" id="cf-phone-1" name="phone_1" aria-label="Phone number, first part" inputmode="numeric" maxlength="4" autocomplete="off">
+                  <span class="cf-sep" aria-hidden="true">-</span>
+                  <input class="cf-input" type="tel" id="cf-phone-2" name="phone_2" aria-label="Phone number, middle part" inputmode="numeric" maxlength="4" autocomplete="off">
+                  <span class="cf-sep" aria-hidden="true">-</span>
+                  <input class="cf-input" type="tel" id="cf-phone-3" name="phone_3" aria-label="Phone number, last part" inputmode="numeric" maxlength="4" autocomplete="off">
+                </div>
+              </div>
+            </div>
+
+            <div class="cf-row">
+              <label class="cf-label" for="cf-subject">TITLE</label>
+              <div class="cf-field">
+                <input class="cf-input" type="text" id="cf-subject" name="subject">
+              </div>
+            </div>
+
+            <div class="cf-row cf-row--msg">
+              <label class="cf-label" for="cf-message">CONTENTS<span class="cf-req" aria-hidden="true">*</span></label>
+              <div class="cf-field">
+                <textarea class="cf-input cf-textarea" id="cf-message" name="message" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-actions">
+            <button class="cf-submit" type="submit">SEND</button>
+            <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/contact.js"></script>
+</body>
+</html>

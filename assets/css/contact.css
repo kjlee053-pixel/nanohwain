@@ -1,0 +1,281 @@
+/* =========================================================
+   컨택트 / Contact (ko|en/contact.html)
+   Figma: 103:1313 KO, 283:2292 EN, 2803:3886 mobile
+   ========================================================= */
+
+/* ---------- hero without tabs (320px) ---------- */
+.contact-hero { height: 320px; }
+.contact-hero .sub-hero__bg { background-position: center 97%; }
+.contact-hero .sub-hero__title { top: 50%; transform: translate(-50%, -50%); }
+
+/* ---------- content wrapper ---------- */
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 120px;
+  padding: 120px 0;
+}
+.contact-sec { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 60px; }
+
+/* 34px section heading with square dot */
+.contact-heading.sec-title__h { font-size: 34px; white-space: normal; text-align: center; }
+html[lang="ko"] .contact-heading.sec-title__h { letter-spacing: -1.02px; }
+html[lang="en"] .contact-heading.sec-title__h { letter-spacing: -0.578px; text-transform: capitalize; }
+
+/* =========================================================
+   오시는 길 / Directions
+   ========================================================= */
+.contact-map__body { width: 100%; display: flex; flex-direction: column; gap: 60px; }
+.contact-map__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 996 / 479;
+  overflow: hidden;
+  background: var(--gray-6);
+}
+.contact-map__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.contact-map__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gray-4);
+  pointer-events: none;
+  transition: border-color .2s;
+}
+.contact-map__img:hover img { transform: scale(1.015); }
+.contact-map__img:hover::after,
+.contact-map__img:focus-visible::after { border-color: var(--point-1); }
+
+.contact-info { display: flex; align-items: center; gap: 80px; padding: 40px 0; }
+.contact-info__logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.contact-info__mark { width: 40px; height: 42.1px; }
+.contact-info__name-ko { width: 179px; height: auto; }
+.contact-info__name-en {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.96px;
+  color: #000;
+}
+.contact-info__list {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding-left: 40px;
+  border-left: 1px solid var(--gray-5);
+  font-size: 20px;
+}
+html[lang="en"] .contact-info__list { flex: 0 1 540px; }
+.contact-info__list > div { display: flex; align-items: flex-start; gap: 20px; }
+.contact-info__list dt {
+  flex: 0 0 144px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 700;
+  color: var(--gray-1);
+}
+.contact-info__list dt img { width: 24px; height: 24px; flex-shrink: 0; }
+.contact-info__list dd { flex: 1 1 auto; min-width: 0; font-weight: 400; color: var(--gray-3); }
+.contact-info__list dd a { transition: color .2s; }
+.contact-info__list dd a:hover { color: var(--point-1); text-decoration: underline; }
+html[lang="ko"] .contact-info__list { letter-spacing: -0.6px; }
+html[lang="en"] .contact-info__list dt { letter-spacing: normal; }
+html[lang="en"] .contact-info__list dd { letter-spacing: -0.34px; }
+
+/* =========================================================
+   연락하기 / Contact form
+   ========================================================= */
+.cf { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 60px; }
+.cf-table { align-self: stretch; margin: 0 -8px; }   /* table is 1012px: 8px wider than the 996 column */
+.cf-row {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #f8f8f8;
+  border-top: 1px solid var(--gray-4);
+}
+.cf-row:first-child { border-top-color: var(--gray-1); }
+.cf-row:last-child { border-bottom: 1px solid var(--gray-4); }
+
+.cf-label {
+  flex: 0 0 160px;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+  color: #000;
+}
+html[lang="ko"] .cf-label { letter-spacing: -0.6px; }
+html[lang="en"] .cf-label { letter-spacing: normal; }
+.cf-req { color: var(--point-1); }
+
+.cf-field { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 16px; }
+
+.cf-input,
+.cf-select select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 10px 20px;
+  border: 1px solid var(--gray-4);
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-size: 20px;
+  line-height: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+html[lang="ko"] .cf-input, html[lang="ko"] .cf-select select { letter-spacing: -0.6px; }
+html[lang="en"] .cf-input, html[lang="en"] .cf-select select { letter-spacing: -0.34px; }
+.cf-input::placeholder { color: var(--gray-4); opacity: 1; }
+.cf-input:focus,
+.cf-select select:focus { outline: none; border-color: var(--point-1); box-shadow: inset 0 0 0 1px var(--point-1); }
+.cf-input[readonly] { background: var(--gray-6); }
+.cf-textarea { height: 200px; resize: vertical; }
+
+.cf-sep {
+  flex-shrink: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+  color: #000;
+}
+.cf-sep--at { font-size: 24px; letter-spacing: -0.72px; }
+
+/* select with the design's arrow icon */
+.cf-select { position: relative; }
+.cf-select select { padding-right: 60px; cursor: pointer; }
+.cf-select img {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* e-mail: [id] @ [domain] [select] — three equal boxes */
+.cf-email { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 16px; }
+.cf-field--email .cf-select { flex: 0 0 calc((100% - 71px) / 3); }
+
+/* phone: [country code] [ ] - [ ] - [ ] */
+.cf-select--code { flex: 0 0 180px; }
+html[lang="en"] .cf-select--code { flex-basis: 210px; }
+.cf-select--code select { padding-right: 56px; }
+.cf-phone { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 16px; }
+
+.cf-submit {
+  width: 240px;
+  height: 72px;
+  padding: 16px;
+  background: var(--point-1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  transition: background-color .2s;
+}
+html[lang="ko"] .cf-submit { letter-spacing: -0.6px; }
+html[lang="en"] .cf-submit { font-family: 'Poppins', sans-serif; letter-spacing: -0.34px; }
+.cf-submit:hover { background: var(--point-2); }
+.cf-submit:focus-visible { outline: 2px solid var(--point-2); outline-offset: 3px; }
+.cf-submit[disabled] { opacity: 0.6; cursor: wait; }
+
+/* submit button + result message */
+.cf-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cf-status { min-height: 24px; font-size: 16px; line-height: 24px; text-align: center; color: var(--gray-1); }
+.cf-status:empty { display: none; }
+.cf-status.is-ok { color: var(--point-1); font-weight: 700; }
+.cf-status.is-err { color: #c0392b; }
+.cf-status a { color: inherit; text-decoration: underline; margin-left: 4px; }
+/* spam trap — hidden from people, bots fill it in */
+.cf-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 1024px) {
+  .contact-info { gap: 40px; }
+  .contact-info__list { font-size: 18px; }
+  .contact-info__list dt { flex-basis: 130px; }
+  .cf-label { flex-basis: 120px; font-size: 18px; }
+  .cf-input, .cf-select select { font-size: 18px; }
+  .cf-select--code { flex-basis: 170px; }
+  html[lang="en"] .cf-select--code { flex-basis: 196px; }
+  .cf-select--code select { font-size: 17px; }
+}
+
+/* =========================================================
+   Mobile (Sub_컨텍트_m 2803:3886, applied to EN too)
+   ========================================================= */
+@media (max-width: 768px) {
+  .contact-hero { height: 200px; }
+
+  .contact-content { gap: 100px; padding: 80px 0; }
+  .contact-heading.sec-title__h { font-size: 20px; }
+  html[lang="ko"] .contact-heading.sec-title__h,
+  html[lang="en"] .contact-heading.sec-title__h { letter-spacing: -0.6px; }
+
+  /* directions */
+  .contact-map__body { gap: 24px; }
+  .contact-map__img { aspect-ratio: 328 / 220; }
+  .contact-map__img::after { border-color: var(--gray-5); }
+  .contact-info { display: block; padding: 0; }
+  .contact-info__logo { display: none; }
+  .contact-info__list,
+  html[lang="en"] .contact-info__list {
+    min-height: 0;
+    padding-left: 0;
+    border-left: 0;
+    gap: 18px;
+    font-size: 16px;
+  }
+  html[lang="ko"] .contact-info__list { letter-spacing: -0.48px; }
+  .contact-info__list > div { gap: 40px; }
+  .contact-info__list dt { flex: 0 0 auto; gap: 12px; }
+  .contact-info__list dt img { width: 20px; height: 20px; }
+  html[lang="en"] .contact-info__list > div { gap: 16px; }
+  html[lang="en"] .contact-info__list dt { flex: 0 0 104px; }
+
+  /* form */
+  .cf-table { margin: 0; }
+  .cf-row { gap: 20px; padding: 12px 16px; }
+  .cf-row--phone, .cf-row--msg { padding: 16px; }
+  .cf-label { flex: 0 0 52px; font-size: 16px; line-height: normal; }
+  html[lang="ko"] .cf-label { letter-spacing: -0.48px; }
+  html[lang="en"] .cf-label { flex-basis: 84px; }
+
+  .cf-input { height: 42px; padding: 10px; font-size: 16px; line-height: normal; }
+  html[lang="ko"] .cf-input { letter-spacing: -0.48px; }
+  .cf-textarea { height: 120px; }
+  .cf-sep { font-size: 20px; }
+  .cf-sep--at { font-size: 16px; letter-spacing: -0.48px; }
+
+  .cf-select select { height: 42px; padding: 10px 44px 10px 10px; font-size: 14px; line-height: normal; }
+  html[lang="ko"] .cf-select select { letter-spacing: -0.42px; }
+  .cf-select img { right: 10px; }
+
+  .cf-field--email { flex-direction: column; align-items: stretch; gap: 8px; }
+  .cf-field--email .cf-select { flex: none; }
+  .cf-email { flex: none; gap: 4px; }
+
+  .cf-field--phone { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cf-select--code, html[lang="en"] .cf-select--code { flex: none; width: 95px; }
+  html[lang="en"] .cf-select--code { width: 136px; }
+  .cf-select--code select { padding: 10px 32px 10px 12px; font-size: 14px; }
+  .cf-select--code img { right: 12px; width: 12px; height: 8px; }
+  .cf-phone { flex: none; width: 100%; gap: 4px; }
+
+  .cf-submit { width: 180px; height: auto; padding: 16px; font-size: 16px; }
+  html[lang="ko"] .cf-submit { letter-spacing: -0.48px; }
+}
